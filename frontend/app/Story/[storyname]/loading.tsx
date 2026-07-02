@@ -1,3 +1,4 @@
+'use client'
 import { Sparkles, Loader2 } from "lucide-react";
 
 export default function StoryLoading() {
