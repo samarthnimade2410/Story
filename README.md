@@ -140,12 +140,40 @@ npm run dev
 The Interactive Story platform should now be accessible at `http://localhost:3000`!
 
 ### 4. API Contract Testing Using Specmatic (Optional)
-If you want to run the Specmatic API contract tests against your live backend.
+If you want to run the Specmatic API contract tests against your live backend, follow these steps:
 
-**Docker is required to run this test. Make sure your Docket engine is running**
+**Docker is required to run this test. Make sure your Docker engine is running.**
 
-```bash
-# Make sure your backend is running, then run from the root directory:
-docker run --rm -v "${PWD}:/usr/src/app" --network host specmatic/specmatic test
-```
+1. **Run the Backend Server**:
+   Ensure your backend server is running on the exact port specified in your `specmatic.yaml` file. By default, this is port `8000`.
+   ```bash
+   uvicorn app.main:app --reload --port 8000
+   ```
 
+2. **Generate an Access Token**:
+   The contract tests require a valid JWT token. You must first generate this token by making a `curl` request to the register endpoint:
+   ```bash
+   curl -X POST "http://localhost:8000/auth/register" \
+        -H "Content-Type: application/json" \
+        -d '{"username": "testuser", "password": "testpassword"}'
+   ```
+   Extract the `access_token` from the JSON response.
+
+3. **Set the Environment Variable**:
+   Set the environment variable `ACCESS_TOKEN` to the token you received. 
+   
+   On Linux/macOS:
+   ```bash
+   export ACCESS_TOKEN="your_token_value_here"
+   ```
+   
+   On Windows (PowerShell):
+   ```powershell
+   $env:ACCESS_TOKEN="your_token_value_here"
+   ```
+
+4. **Run Specmatic**:
+   Execute the tests from the root directory using the Specmatic Docker image.
+   ```bash
+   docker run --rm -v "${PWD}:/usr/src/app" --network host specmatic/specmatic test
+   ```
