@@ -159,21 +159,23 @@ If you want to run the Specmatic API contract tests against your live backend, f
    ```
    Extract the `access_token` from the JSON response.
 
-3. **Set the Environment Variable**:
-   Set the environment variable `ACCESS_TOKEN` to the token you received. 
+3. **Set Environment Variables**:
+   The contract tests require a valid JWT token (`JWT_TOKEN`) and an existing story ID (`STORY_ID`) to run the example tests successfully.
    
    On Linux/macOS:
    ```bash
-   export ACCESS_TOKEN="your_token_value_here"
+   export JWT_TOKEN="your_token_value_here"
+   export STORY_ID="bcbc36e5-07d5-424c-97c9-6da4c6300ceb"
    ```
    
    On Windows (PowerShell):
    ```powershell
-   $env:ACCESS_TOKEN="your_token_value_here"
+   $env:JWT_TOKEN="your_token_value_here"
+   $env:STORY_ID="bcbc36e5-07d5-424c-97c9-6da4c6300ceb"
    ```
 
 4. **Run Specmatic**:
-   Execute the tests from the root directory using the Specmatic Docker image.
+   Execute the tests from the root directory using the Specmatic Docker image. We explicitly pass the environment variables and instruct Specmatic to target the host machine via `--testBaseURL`.
    ```bash
-   docker run --rm -v "${PWD}:/usr/src/app" --network host specmatic/specmatic test
+   docker run --rm -v "${PWD}:/usr/src/app" -e JWT_TOKEN -e STORY_ID specmatic/specmatic test --testBaseURL="http://host.docker.internal:8000"
    ```
