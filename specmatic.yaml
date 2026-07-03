@@ -47,20 +47,6 @@ components:
       openapi:
         type: test
         baseUrl: "{APP_URL:http://localhost:8000}"
-        workflow:
-          ids:
-            "POST /auth/register -> 200":
-              extract: "BODY.access_token"
-            "POST /story/generate -> 200":
-              extract: "BODY.public_id"
-            "GET /story/{public_id} -> 200":
-              use: "PATH.public_id"
-            "GET /story/{public_story_id}/nodes -> 200":
-              use: "PATH.public_story_id"
-            "POST /story/{public_story_id}/create_node -> 200":
-              use: "PATH.public_story_id"
-            "*":
-              use: "HEADER.Authorization"
   
         
 

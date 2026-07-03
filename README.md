@@ -139,7 +139,7 @@ npm run dev
 
 The Interactive Story platform should now be accessible at `http://localhost:3000`!
 
-### 4. API Contract Testing Using Specmatic (Optional)
+### 4. API Contract Testing Using Specmatic
 If you want to run the Specmatic API contract tests against your live backend, follow these steps:
 
 **Docker is required to run this test. Make sure your Docker engine is running.**
