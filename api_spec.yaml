@@ -489,14 +489,14 @@ components:
       title: Choice
       description: A selectable choice presented at the end of a story node.
     HTTPValidationError:
+      title: HTTPValidationError
+      type: object
       properties:
         detail:
-          items:
-            "$ref": "#/components/schemas/ValidationError"
-          type: array
           title: Detail
-      type: object
-      title: HTTPValidationError
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationError'
     StateVariable:
       properties:
         variable_name:
@@ -686,6 +686,8 @@ components:
           title: Username
         password:
           type: string
+          pattern: '^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$&*(),.?":{}|<>]).{8,}$'
+          example: "Str0ngP@ss!"
           title: Password
       type: object
       required:
@@ -716,23 +718,33 @@ components:
       title: UserPublic
       description: Public-facing user profile returned by the API.
     ValidationError:
-      properties:
-        loc:
-          items:
-            anyOf:
-            - type: string
-            - type: integer
-          type: array
-          title: Location
-        msg:
-          type: string
-          title: Message
-        type:
-          type: string
-          title: Error Type
+      title: ValidationError
       type: object
       required:
       - loc
       - msg
       - type
-      title: ValidationError
+      properties:
+        loc:
+          title: Location
+          type: array
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          description: Where the error happened (e.g. ['body', 'item_id'] or ['query', 'is_active'])
+        msg:
+          title: Message
+          type: string
+          description: A human-readable error description.
+        type:
+          title: Error Type
+          type: string
+          description: The exact Pydantic internal error identifier code.
+        ctx:
+          title: Context
+          type: object
+          description: Optional dictionary giving context to the validation error (e.g., minimum expected string length).
+        input:
+          title: Input
+

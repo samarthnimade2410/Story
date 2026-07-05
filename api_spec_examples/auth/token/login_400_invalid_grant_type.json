@@ -1,0 +1,23 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/auth/token",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "form-fields": {
+      "grant_type": "unsupported",
+      "username": "test_user",
+      "password": "SecureP@ssw0rd!",
+      "scope": "",
+      "client_id": "",
+      "client_secret": ""
+    }
+  },
+  "http-response": {
+    "status": 400,
+    "body": {
+      "detail": "Unsupported grant_type"
+    }
+  }
+}

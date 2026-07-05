@@ -88,6 +88,10 @@ async def call_agent_async(
         new_message=content,
     ):
         if event.author == "story_planner_agent" and event.is_final_response:
+            if event.content and event.content.parts and event.content.parts[0].text == "REJECTED":
+                yield "REJECTED"
+                continue
+                
             response = (
                 StoryPlotlinePlan.model_validate_json(
                     event.content.parts[0].text

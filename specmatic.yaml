@@ -64,3 +64,4 @@ specmatic:
     test:
       schemaResiliencyTests: all
       timeoutInMilliseconds: 180000
+

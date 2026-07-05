@@ -10,6 +10,7 @@ from agent.schemas.NodeGenerator import StoryNodeGeneratorAgentResponse
 from agent.tools.tools import generate_image
 
 from fastapi import APIRouter, HTTPException, Body, Depends
+from pydantic import StrictInt,Field
 
 from typing import Annotated, List, Dict
 import uuid
@@ -50,6 +51,9 @@ async def generate_story(
     prompt: Annotated[str, Body()],
 ) -> StoryPublic:
     """Generate a brand-new interactive story from a user prompt."""
+    if not prompt or prompt == "":
+        raise HTTPException(status_code=422)
+    
     try:
         story_id = uuid.uuid4()
         await create_session(
@@ -61,7 +65,9 @@ async def generate_story(
             user_id=user.public_id,
             story_id=story_id,
         ):
-
+            if response == "REJECTED":
+                raise HTTPException(status_code=422)
+                
             if isinstance(response, StoryPlotlinePlan):
                 master_plotline = response
             if isinstance(response, StoryNodeGeneratorAgentResponse):
@@ -117,7 +123,7 @@ async def create_node(
     user: VerifyUserTokenDep,
     public_story_id: uuid.UUID,
     previous_node_id: Annotated[str, Body()],
-    choice_id: Annotated[int, Body()],
+    choice_id: Annotated[int, Body(embed=True), Field(strict=True)],
 ) -> StoryNodePublic:
     """Create the next story node based on a reader's choice."""
     story = await Story.find_one(Story.public_id == public_story_id)
@@ -128,7 +134,7 @@ async def create_node(
     if not previous_node:
         raise HTTPException(status_code=404, detail="Previous node not found")
 
-    if choice_id < 1 or choice_id > len(previous_node.choices):
+    if choice_id < 1 or choice_id > len(previous_node.choice):
         raise HTTPException(status_code=400, detail="Invalid choice_id")
 
     choice = previous_node.choices[choice_id - 1]

@@ -1,0 +1,13 @@
+{
+  "http-request": {
+    "method": "GET",
+    "path": "/users/me",
+    "headers": {}
+  },
+  "http-response": {
+    "status": 401,
+    "body": {
+      "detail": "Not authenticated"
+    }
+  }
+}

@@ -175,7 +175,7 @@ If you want to run the Specmatic API contract tests against your live backend, f
    ```
 
 4. **Run Specmatic**:
-   Execute the tests from the root directory using the Specmatic Docker image. We explicitly pass the environment variables and instruct Specmatic to target the host machine via `--testBaseURL`.
+   Execute the tests from the root directory using the Specmatic Docker image.
    ```bash
    docker run --rm -v "${PWD}:/usr/src/app" -e JWT_TOKEN -e STORY_ID specmatic/specmatic test --testBaseURL="http://host.docker.internal:8000"
    ```

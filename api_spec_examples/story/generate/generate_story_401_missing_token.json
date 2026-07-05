@@ -3,15 +3,14 @@
     "method": "POST",
     "path": "/story/generate",
     "headers": {
-      "Authorization": "Bearer $(JWT_TOKEN)",
       "Content-Type": "application/json"
     },
-    "body": "\"trigger-error\""
+    "body": "\"A brave knight explores a haunted castle.\""
   },
   "http-response": {
-    "status": 500,
+    "status": 401,
     "body": {
-      "detail": "Agent failed to generate story"
+      "detail": "Not authenticated"
     }
   }
 }

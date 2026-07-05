@@ -1,0 +1,19 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/story/a2cc934d-25ca-4772-8a54-3815a41b73da/create_node",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "previous_node_id": "1A",
+      "choice_id": 1
+    }
+  },
+  "http-response": {
+    "status": 401,
+    "body": {
+      "detail": "Not authenticated"
+    }
+  }
+}

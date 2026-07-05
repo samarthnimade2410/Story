@@ -1,0 +1,19 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/auth/register",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "username": "(string)",
+      "password": "NoDigitPass!"
+    }
+  },
+  "http-response": {
+    "status": 422,
+    "body": {
+      "detail": []
+    }
+  }
+}

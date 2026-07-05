@@ -41,6 +41,9 @@ def save_states(
             final_response_text
         )
 
+        if final_response.bottleneck_map.title == "NONE":
+            return "REJECTED"
+
         callback_context.state["total_nodes"] = (
             final_response.bottleneck_map.stats.total_nodes
         )
