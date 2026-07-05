@@ -84,7 +84,7 @@ cd InteractiveStory
 ```
 
 ### 2. Backend Setup (FastAPI)
-The backend requires Python 3.11+. Open a terminal and navigate to the project root.
+The backend is only compatible with Python versions 3.11 to 3.13. Open a terminal and navigate to the project root.
 
 ```bash
 cd Backend
