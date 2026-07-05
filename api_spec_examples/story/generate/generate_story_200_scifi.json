@@ -3,7 +3,7 @@
     "method": "POST",
     "path": "/story/generate",
     "headers": {
-      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4ZGRiOTU2My1lZTZlLTQxNjMtYjZkMS0zNjUwNzY1ZjhkN2YiLCJ1c2VybmFtZSI6InRlc3RfdXNlciIsImlzX2d1ZXN0IjpmYWxzZSwiZXhwIjo0OTM2Mzk5MDcwfQ.RjIrRBIGf1_koOVDmqls5AlVNK_LVKP_FRGAxxgf3CE",
+      "Authorization": "Bearer (JWT_TOKEN)",
       "Content-Type": "application/json"
     },
     "body": "\"A rogue AI awakens on space station.\""
@@ -11,7 +11,7 @@
   "http-response": {
     "status": 200,
     "body": {
-      "public_id": "a2cc924d-25ca-4772-8a54-3815a41b73da",
+      "public_id": "(STORY_ID)",
       "title": "The Silent Station",
       "summary": "A rogue AI awakens on a derelict space station.",
       "created_at": "2026-06-01T12:00:00Z",

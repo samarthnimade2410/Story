@@ -3,7 +3,7 @@
     "method": "POST",
     "path": "/story/generate",
     "headers": {
-      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4ZGRiOTU2My1lZTZlLTQxNjMtYjZkMS0zNjUwNzY1ZjhkN2YiLCJ1c2VybmFtZSI6InRlc3RfdXNlciIsImlzX2d1ZXN0IjpmYWxzZSwiZXhwIjo0OTM2Mzk5MDcwfQ.RjIrRBIGf1_koOVDmqls5AlVNK_LVKP_FRGAxxgf3CE",
+      "Authorization": "Bearer (JWT_TOKEN)",
       "Content-Type": "application/json"
     },
     "body": "\"\""
