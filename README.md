@@ -159,6 +159,7 @@ If you want to run the Specmatic API contract tests against your live backend, f
    ```
    Extract the `access_token` from the JSON response.
 
+**Use this JWT Token to generate a story by making curl request to story/generate _story endpoint and store that Story's public ID in environment variable.**
 3. **Set Environment Variables**:
    The contract tests require a valid JWT token (`JWT_TOKEN`) and an existing story ID (`STORY_ID`) to run the example tests successfully.
    
