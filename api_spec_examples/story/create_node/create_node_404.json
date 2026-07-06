@@ -3,7 +3,7 @@
     "method": "POST",
     "path": "/story/00000000-0000-0000-0000-000000000000/create_node",
     "headers": {
-      "Authorization": "Bearer (JWT_TOKEN)",
+      "Authorization": "Bearer $(JWT_TOKEN)",
       "Content-Type": "application/json"
     },
     "body": {

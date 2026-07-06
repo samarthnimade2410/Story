@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/users/me",
     "headers": {
-      "Authorization": "Bearer (JWT_TOKEN)"
+      "Authorization": "Bearer $(JWT_TOKEN)"
     }
   },
   "http-response": {

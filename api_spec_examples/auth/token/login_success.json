@@ -17,7 +17,7 @@
     "http-response": {
         "status": 200,
         "body": {
-            "access_token": "(JWT_TOKEN)",
+            "access_token": "$(JWT_TOKEN)",
             "token_type": "bearer"
         }
     }

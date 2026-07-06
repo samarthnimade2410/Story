@@ -159,22 +159,32 @@ If you want to run the Specmatic API contract tests against your live backend, f
    ```
    Extract the `access_token` from the JSON response.
 
-3. **Set Environment Variables**:
+3. **Generate a Story (Get a Story ID)**:
+   To obtain a valid story ID, make a `curl` request to the story generation endpoint. Replace `<your jwt token here>` with the token obtained in step 2:
+   ```bash
+   curl -X POST "http://localhost:8000/story/generate" \
+        -H "Content-Type: application/json" \
+        -H "Authorization: Bearer <your jwt token here>" \
+        -d '"A brave knight explores a haunted castle."'
+   ```
+   Extract the `public_id` from the JSON response. This is your `STORY_ID`.
+
+4. **Set Environment Variables**:
    The contract tests require a valid JWT token (`JWT_TOKEN`) and an existing story ID (`STORY_ID`) to run the example tests successfully.
    
    On Linux/macOS:
    ```bash
    export JWT_TOKEN="your_token_value_here"
-   export STORY_ID="bcbc36e5-07d5-424c-97c9-6da4c6300ceb"
+   export STORY_ID="your_story_id_here"
    ```
    
    On Windows (PowerShell):
    ```powershell
    $env:JWT_TOKEN="your_token_value_here"
-   $env:STORY_ID="bcbc36e5-07d5-424c-97c9-6da4c6300ceb"
+   $env:STORY_ID="your_story_id_here"
    ```
 
-4. **Run Specmatic**:
+5. **Run Specmatic**:
    Execute the tests from the root directory using the Specmatic Docker image.
    ```bash
    docker run --rm -v "${PWD}:/usr/src/app" -e JWT_TOKEN -e STORY_ID specmatic/specmatic test --testBaseURL="http://host.docker.internal:8000"

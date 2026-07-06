@@ -3,7 +3,7 @@
     "method": "POST",
     "path": "/story/generate",
     "headers": {
-      "Authorization": "Bearer (JWT_TOKEN)",
+      "Authorization": "Bearer $(JWT_TOKEN)",
       "Content-Type": "application/json"
     },
     "body": "\"A rogue AI awakens on space station.\""
@@ -11,7 +11,7 @@
   "http-response": {
     "status": 200,
     "body": {
-      "public_id": "(STORY_ID)",
+      "public_id": "$(STORY_ID)",
       "title": "The Silent Station",
       "summary": "A rogue AI awakens on a derelict space station.",
       "created_at": "2026-06-01T12:00:00Z",

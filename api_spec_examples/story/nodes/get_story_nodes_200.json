@@ -1,7 +1,7 @@
 {
   "http-request": {
     "method": "GET",
-    "path": "/story/(STORY_ID)/nodes"
+    "path": "/story/$(STORY_ID)/nodes"
   },
   "http-response": {
     "status": 200,

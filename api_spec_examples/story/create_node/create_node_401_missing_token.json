@@ -1,7 +1,7 @@
 {
   "http-request": {
     "method": "POST",
-    "path": "/story/(STORY_ID)/create_node",
+    "path": "/story/$(STORY_ID)/create_node",
     "headers": {
       "Content-Type": "application/json"
     },
