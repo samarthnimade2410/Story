@@ -1,0 +1,18 @@
+{
+  "http-request": {
+    "method": "GET",
+    "path": "/story/a2cc934d-25ca-4772-8a54-3815a41b73da/nodes"
+  },
+  "http-response": {
+    "status": 200,
+    "body": {
+      "1A": {
+        "node_id": "1A",
+        "level": 1,
+        "content": "You carefully step into the dark passage...",
+        "choices": [],
+        "image_url": null
+      }
+    }
+  }
+}

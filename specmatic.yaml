@@ -11,8 +11,8 @@ version: 3
 systemUnderTest:
   service:
     $ref: "#/components/services/interactiveStoryAPI"
-  # runOptions:
-  #   $ref: "#/components/runOptions/contractTest"
+    runOptions:
+      $ref: "#/components/runOptions/contractTest"
 
 # ---------------------------------------------------------------------------
 # Dependencies — for running a mock/stub server
@@ -40,13 +40,18 @@ components:
             source:
               $ref: "#/components/sources/localFilesystem"
             specs:
-              - api_spec.yaml
+              - spec:
+                  id: interactiveStorySpec
+                  path: api_specs/api_spec.yaml
 
   runOptions:
     contractTest:
       openapi:
         type: test
         baseUrl: "{APP_URL:http://localhost:8000}"
+        actuatorUrl: http://localhost:8000/openapi.json
+        
+
   
         
 

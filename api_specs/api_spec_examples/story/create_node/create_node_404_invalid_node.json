@@ -1,0 +1,20 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/story/a2cc934d-25ca-4772-8a54-3815a41b73da/create_node",
+    "headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4ZGRiOTU2My1lZTZlLTQxNjMtYjZkMS0zNjUwNzY1ZjhkN2YiLCJ1c2VybmFtZSI6InRlc3RfdXNlciIsImlzX2d1ZXN0IjpmYWxzZSwiZXhwIjo0OTM2Mzk5MDcwfQ.RjIrRBIGf1_koOVDmqls5AlVNK_LVKP_FRGAxxgf3CE",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "previous_node_id": "99Z",
+      "choice_id": 1
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "body": {
+      "detail": "Previous node not found"
+    }
+  }
+}

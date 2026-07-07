@@ -1,0 +1,41 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/story/generate",
+    "headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4ZGRiOTU2My1lZTZlLTQxNjMtYjZkMS0zNjUwNzY1ZjhkN2YiLCJ1c2VybmFtZSI6InRlc3RfdXNlciIsImlzX2d1ZXN0IjpmYWxzZSwiZXhwIjo0OTM2Mzk5MDcwfQ.RjIrRBIGf1_koOVDmqls5AlVNK_LVKP_FRGAxxgf3CE",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "prompt": "A brave knight explores a haunted castle."
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "body": {
+      "public_id": "a2cc934d-25ca-4772-8a54-3815a41b73da",
+      "title": "The Haunted Castle",
+      "summary": "A brave knight explores a haunted castle.",
+      "created_at": "2026-06-01T12:00:00Z",
+      "total_nodes": 15,
+      "total_levels": 5,
+      "state_variable_definitions": [
+        {
+          "name": "courage",
+          "initial_value": 0,
+          "description": "Bravery level of the knight"
+        },
+        {
+          "name": "health",
+          "initial_value": 100,
+          "description": "Health level of the knight"
+        },
+        {
+          "name": "mana",
+          "initial_value": 50,
+          "description": "Mana level of the knight"
+        }
+      ]
+    }
+  }
+}

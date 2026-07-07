@@ -1,0 +1,18 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/story/generate",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "prompt": "A rogue AI awakens on space station."
+    }
+  },
+  "http-response": {
+    "status": 401,
+    "body": {
+      "detail": "Not authenticated"
+    }
+  }
+}

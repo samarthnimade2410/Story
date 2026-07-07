@@ -1,0 +1,19 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/story/generate",
+    "headers": {
+      "Authorization": "Bearer bad-token",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "prompt": "A rogue AI awakens on space station."
+    }
+  },
+  "http-response": {
+    "status": 401,
+    "body": {
+      "detail": "Could not validate credentials"
+    }
+  }
+}

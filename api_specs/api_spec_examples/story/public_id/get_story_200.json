@@ -1,0 +1,23 @@
+{
+  "http-request": {
+    "method": "GET",
+    "path": "/story/a2cc934d-25ca-4772-8a54-3815a41b73da"
+  },
+  "http-response": {
+    "status": 200,
+    "body": {
+      "public_id": "a2cc934d-25ca-4772-8a54-3815a41b73da",
+      "title": "The Lost Kingdom",
+      "summary": "An epic adventure through a forgotten realm.",
+      "created_at": "2026-06-01T12:00:00Z",
+      "total_nodes": 15,
+      "total_levels": 4,
+      "state_variable_definitions": [
+        {
+          "variable_name": "health",
+          "value": 100
+        }
+      ]
+    }
+  }
+}
