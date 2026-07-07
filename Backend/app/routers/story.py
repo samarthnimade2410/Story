@@ -134,7 +134,7 @@ async def create_node(
     if not previous_node:
         raise HTTPException(status_code=404, detail="Previous node not found")
 
-    if choice_id < 1 or choice_id > len(previous_node.choice):
+    if choice_id < 1 or choice_id > len(previous_node.choices):
         raise HTTPException(status_code=400, detail="Invalid choice_id")
 
     choice = previous_node.choices[choice_id - 1]
