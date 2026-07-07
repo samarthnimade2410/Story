@@ -14,7 +14,7 @@ async function fetchStory({ storyname }: { storyname: string }) {
       "Content-Type": "application/json",
       "Cookie": cookieString
     },
-    body: JSON.stringify(storyname),
+    body: JSON.stringify({ prompt: storyname }),
     credentials: "include",
   });
 

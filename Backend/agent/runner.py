@@ -87,11 +87,9 @@ async def call_agent_async(
         session_id=str(story_id),
         new_message=content,
     ):
-        if event.author == "story_planner_agent" and event.is_final_response:
-            if event.content and event.content.parts and event.content.parts[0].text == "REJECTED":
-                yield "REJECTED"
-                continue
-                
+        if event.author == "story_planner_agent" and hasattr(event, "is_final_response") and event.is_final_response:
+            # We don't check for "REJECTED" string anymore, escalations are handled by the event.actions.escalate block
+
             response = (
                 StoryPlotlinePlan.model_validate_json(
                     event.content.parts[0].text
@@ -119,6 +117,8 @@ async def call_agent_async(
                 error_msg = (
                     event.error_message or "No specific message provided."
                 )
+                if "gibberish" in error_msg.lower():
+                    raise ValueError(error_msg)
                 raise RuntimeError(
                     f"Agent escalated with error: {error_msg}"
                 )

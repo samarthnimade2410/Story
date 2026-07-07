@@ -42,7 +42,7 @@ def save_states(
         )
 
         if final_response.bottleneck_map.title == "NONE":
-            return "REJECTED"
+            raise ValueError("Gibberish prompt detected")
 
         callback_context.state["total_nodes"] = (
             final_response.bottleneck_map.stats.total_nodes

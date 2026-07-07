@@ -48,26 +48,24 @@ async def get_story(public_id: uuid.UUID) -> StoryPublic:
 @router.post("/generate", response_model=StoryPublic)
 async def generate_story(
     user: VerifyUserTokenDep,
-    prompt: Annotated[str, Body()],
+    prompt: Annotated[str, Body(embed=True, min_length=1)],
 ) -> StoryPublic:
     """Generate a brand-new interactive story from a user prompt."""
-    if not prompt or prompt == "":
-        raise HTTPException(status_code=422)
-    
     try:
         story_id = uuid.uuid4()
         await create_session(
             user_id=user.public_id, story_id=story_id
         )
+        
+        master_plotline = None
+        generated_node = None
+        
         async for response in call_agent_async(
             prompt=prompt,
             runner=runner,
             user_id=user.public_id,
             story_id=story_id,
         ):
-            if response == "REJECTED":
-                raise HTTPException(status_code=422)
-                
             if isinstance(response, StoryPlotlinePlan):
                 master_plotline = response
             if isinstance(response, StoryNodeGeneratorAgentResponse):
@@ -103,6 +101,21 @@ async def generate_story(
         )
         await new_story.insert()
         return new_story
+    except ValueError as e:
+        if "gibberish" in str(e).lower():
+            raise HTTPException(
+                status_code=422,
+                detail=[
+                    {
+                        "type": "value_error",
+                        "loc": ["body", "prompt"],
+                        "msg": str(e),
+                        "input": prompt,
+                        
+                    }
+                ],
+            )
+        raise HTTPException(status_code=500, detail=str(e))
     except RuntimeError as e:
         raise HTTPException(status_code=500, detail=str(e))
 
