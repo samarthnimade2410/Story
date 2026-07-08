@@ -186,6 +186,41 @@ If you want to run the Specmatic API contract tests against your live backend, f
 
 5. **Run Specmatic**:
    Execute the tests from the root directory using the Specmatic Docker image.
+
+   **Bash:**
    ```bash
-   docker run --rm -v "${PWD}:/usr/src/app" -e JWT_TOKEN -e STORY_ID specmatic/specmatic test --testBaseURL="http://host.docker.internal:8000"
+   docker run --rm -v "${PWD}:/usr/src/app" -e JWT_TOKEN -e STORY_ID -e SPECMATIC_LICENSE_KEY=$(cat license.txt) specmatic/specmatic test --testBaseURL="http://host.docker.internal:8000"
    ```
+
+   **PowerShell:**
+   ```powershell
+   docker run --rm -v "${PWD}:/usr/src/app" -e JWT_TOKEN -e STORY_ID -e SPECMATIC_LICENSE_KEY=$(Get-Content license.txt -Raw) specmatic/specmatic test --testBaseURL="http://host.docker.internal:8000"
+   ```
+
+## Automated CI Pipeline
+
+> [!IMPORTANT]
+> **Specmatic Enterprise License Required**
+> The automated CI scripts dynamically inject freshly generated tokens and story IDs into the JSON examples at runtime using the `$(JWT_TOKEN)` and `$(STORY_ID)` template syntax. This dynamic parameterization is exclusively a **Specmatic Enterprise** feature. 
+> 
+> * **If you do NOT have an Enterprise License**: The automated variables will not work. You must manually execute the backend, generate a token and story, and **hardcode** them directly into the JSON files in your `api_specs/api_spec_examples/` directory before running the tests.
+> * **If you DO have an Enterprise License**: Save your license key inside a file named `license.txt` in the root directory, and run the CI commands below to pass the license into the environment.
+
+Instead of running all the contract testing steps manually, you can use our pre-built CI runner scripts. These scripts automate Spectral linting, backward compatibility checks, example validation, token generation, and end-to-end contract validation against a live backend and mock server!
+
+You have two options depending on your environment:
+
+### Option 1: Without Docker (Native)
+Ideal for local Windows development or when Docker Desktop is not available. It will automatically download the `specmatic.jar` file and use your local Java installation.
+
+**Bash (Git Bash/Linux):**
+```bash
+bash ci_without_docker.sh
+```
+
+### Option 2: With Docker
+Ideal for pure containerized environments. It uses the official Specmatic Docker image to run tests without requiring a local Java installation.
+
+```bash
+bash ci_with_docker.sh
+```
