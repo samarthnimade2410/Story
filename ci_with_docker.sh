@@ -19,7 +19,7 @@ echo "=========================================================="
 echo " 1.5. Checking Backward Compatibility"
 echo "=========================================================="
 # Specmatic compares the local spec changes against the version committed in Git.
-docker run --rm -v "${PWD}:/usr/src/app" -v "${PWD}/.git:/usr/src/app/.git" specmatic/specmatic backward-compatibility-check
+docker run --rm -v "${PWD}:/usr/src/app" -v "${PWD}/.git:/usr/src/app/.git" specmatic/specmatic backward-compatibility-check api_specs/api_spec.yaml
 
 echo ""
 echo "=========================================================="
@@ -68,7 +68,7 @@ fi
 
 echo "Running Specmatic Contract Tests against Live Backend..."
 # We use docker compose so it picks up the 'network_mode: host' settings properly
-docker compose --profile test run -e SPECMATIC_LICENSE_KEY="$SPECMATIC_LICENSE_KEY" --rm test
+docker compose --profile test run -e SPECMATIC_LICENSE_KEY="$SPECMATIC_LICENSE_KEY" --rm test --testBaseURL=http://localhost:8000
 
 echo "Stopping Backend..."
 kill $BACKEND_PID
@@ -102,7 +102,7 @@ fi
 
 echo "Running Tests against the Mock (Sanity Check)..."
 # The test container runs test and points to the stub server running on port 9000 via docker network
-docker compose --profile test run -e SPECMATIC_LICENSE_KEY="$SPECMATIC_LICENSE_KEY" --rm test
+docker compose --profile test run -e SPECMATIC_LICENSE_KEY="$SPECMATIC_LICENSE_KEY" --rm test --testBaseURL=http://stub:9000
 
 echo "Tearing down Mock Server..."
 docker compose --profile stub down

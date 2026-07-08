@@ -41,21 +41,21 @@ npx --yes @stoplight/spectral-cli lint api_specs/api_spec.yaml
 
 echo ""
 echo -e "${CYAN}==========================================================${NC}"
-echo -e "${CYAN} 1.5. Checking Backward Compatibility${NC}"
+echo -e "${CYAN} 2. Checking Backward Compatibility${NC}"
 echo -e "${CYAN}==========================================================${NC}"
 echo -e "${YELLOW}(Note: The spec must be committed in Git for this to work!)${NC}"
-java -jar $SPECMATIC_JAR backward-compatibility-check
+java -jar $SPECMATIC_JAR backward-compatibility-check --target-path=./api_specs/api_spec.yaml
 # echo -e "${YELLOW}Skipped: Backward compatibility check is currently commented out to prevent hanging.${NC}"
 
 echo ""
 echo -e "${CYAN}==========================================================${NC}"
-echo -e "${CYAN} 2. Validating Specmatic Examples${NC}"
+echo -e "${CYAN} 3. Validating Specmatic Examples${NC}"
 echo -e "${CYAN}==========================================================${NC}"
-# java -jar $SPECMATIC_JAR examples validate --contract-file=api_specs/api_spec.yaml --examples-dir=api_specs/api_spec_examples
+java -jar $SPECMATIC_JAR examples validate --contract-file=api_specs/api_spec.yaml --examples-dir=api_specs/api_spec_examples
 
 echo ""
 echo -e "${CYAN}==========================================================${NC}"
-echo -e "${CYAN} 3. Starting Live Backend & Running Contract Tests${NC}"
+echo -e "${CYAN} 4. Starting Live Backend & Running Contract Tests${NC}"
 echo -e "${CYAN}==========================================================${NC}"
 echo -e "${YELLOW}Starting FastAPI backend...${NC}"
 
@@ -100,7 +100,7 @@ kill $BACKEND_PID
 
 echo ""
 echo -e "${CYAN}==========================================================${NC}"
-echo -e "${CYAN} 4. Starting Mock Server & Verifying Mock${NC}"
+echo -e "${CYAN} 5. Starting Mock Server & Verifying Mock${NC}"
 echo -e "${CYAN}==========================================================${NC}"
 echo -e "${YELLOW}Spinning up Specmatic Mock (Stub) Server on port 9000...${NC}"
 
