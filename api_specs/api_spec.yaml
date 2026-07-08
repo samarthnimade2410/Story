@@ -4,6 +4,21 @@ info:
   title: Interactive Story API
   description: API for creating and playing AI-generated interactive stories
   version: 1.0.0 
+  contact:
+    name: Samarth Nimade
+    email: samathnimade@gmail.com
+servers:
+  - url: http://localhost:8000
+    description: Local Development Backend
+tags:
+  - name: Auth
+    description: Authentication endpoints
+  - name: Users
+    description: User management
+  - name: Story
+    description: Story generation and node navigation
+  - name: Health
+    description: System health checks
 paths:
   "/auth/register":
     post:
@@ -692,7 +707,7 @@ components:
           title: Username
         password:
           type: string
-          pattern: '^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$&*(),.?":{}|<>]).{8,}$'
+          pattern: '^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$&*(),.?":{}|<>])[A-Za-z\d!@#$&*(),.?":{}|<>]{8,}$'
           example: "Str0ngP@ss!"
           title: Password
       type: object
