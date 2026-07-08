@@ -21,8 +21,8 @@ dependencies:
   services:
     - service:
         $ref: "#/components/services/interactiveStoryAPI"
-      # runOptions:
-      #   $ref: "#/components/runOptions/mockServer"
+        runOptions:
+          $ref: "#/components/runOptions/mockServer"
 
 # ---------------------------------------------------------------------------
 # Reusable building blocks
