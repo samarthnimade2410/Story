@@ -20,10 +20,12 @@ Body_login_for_access_token_auth_token_post:
 # A long-lived test JWT signed with the backend's secret.
 # Used by Specmatic for every authenticated example request.
 Token:
-  access_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4ZGRiOTU2My1lZTZlLTQxNjMtYjZkMS0zNjUwNzY1ZjhkN2YiLCJ1c2VybmFtZSI6InRlc3RfdXNlciIsImlzX2d1ZXN0IjpmYWxzZSwiZXhwIjo0OTM2Mzk5MDcwfQ.RjIrRBIGf1_koOVDmqls5AlVNK_LVKP_FRGAxxgf3CE"
+  access_token: "Generated JWT Token"
   token_type: "bearer"
 
 PARAMETERS:
+  HEADER:
+    Authorization: "Generated JWT Token"
   PATH:
-    public_id: "a2cc934d-25ca-4772-8a54-3815a41b73da"
-    public_story_id: "a2cc934d-25ca-4772-8a54-3815a41b73da"
+    public_id: "Generated Story ID"
+    public_story_id: "Generated Story ID"
