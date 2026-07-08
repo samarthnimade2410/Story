@@ -36,6 +36,6 @@ class UserCreate(BaseModel):
     @field_validator('password')
     @classmethod
     def validate_password(cls, v: str) -> str:
-        if not re.match(r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$&*(),.?":{}|<>]).{8,}$', v):
+        if not re.match(r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$&*(),.?":{}|<>])[A-Za-z\d!@#$&*(),.?":{}|<>]{8,}$', v):
             raise ValueError('Password does not meet complexity requirements')
         return v
