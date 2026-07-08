@@ -2,7 +2,9 @@
   "http-request": {
     "method": "GET",
     "path": "/users/me",
-    "headers": {}
+    "headers": {
+      "Authorization": "Bearer"
+    }
   },
   "http-response": {
     "status": 401,

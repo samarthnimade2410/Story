@@ -2,7 +2,9 @@
   "http-request": {
     "method": "GET",
     "path": "/story/stories/my",
-    "headers": {}
+    "headers": {
+      "Authorization": "Bearer"
+    }
   },
   "http-response": {
     "status": 401,

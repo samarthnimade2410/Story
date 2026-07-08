@@ -1,7 +1,7 @@
 {
   "http-request": {
     "method": "GET",
-    "path": "/story/a2cc934d-25ca-4772-8a54-3815a41b73da"
+    "path": "/story/(uuid)"
   },
   "http-response": {
     "status": 200,

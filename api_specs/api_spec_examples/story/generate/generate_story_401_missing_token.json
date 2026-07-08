@@ -3,6 +3,7 @@
     "method": "POST",
     "path": "/story/generate",
     "headers": {
+      "Authorization": "Bearer",
       "Content-Type": "application/json"
     },
     "body": {

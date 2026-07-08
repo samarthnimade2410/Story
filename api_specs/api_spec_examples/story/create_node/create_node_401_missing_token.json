@@ -1,19 +1,20 @@
 {
-  "http-request": {
-    "method": "POST",
-    "path": "/story/a2cc934d-25ca-4772-8a54-3815a41b73da/create_node",
-    "headers": {
-      "Content-Type": "application/json"
+    "http-request": {
+        "method": "POST",
+        "path": "/story/f39095e3-ebb5-47b0-a036-a2ab551db8b1/create_node",
+        "headers": {
+            "Authorization": "Bearer",
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "previous_node_id": "1A",
+            "choice_id": 1
+        }
     },
-    "body": {
-      "previous_node_id": "1A",
-      "choice_id": 1
+    "http-response": {
+        "status": 401,
+        "body": {
+            "detail": "Could not validate credentials"
+        }
     }
-  },
-  "http-response": {
-    "status": 401,
-    "body": {
-      "detail": "Not authenticated"
-    }
-  }
 }
