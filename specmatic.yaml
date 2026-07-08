@@ -50,10 +50,6 @@ components:
         type: test
         baseUrl: "{APP_URL:http://localhost:8000}"
         actuatorUrl: http://localhost:8000/openapi.json
-        
-
-  
-        
 
     mockServer:
       openapi:

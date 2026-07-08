@@ -92,35 +92,6 @@ if [ $RETRY_COUNT -eq $MAX_RETRIES ]; then
     exit 1
 fi
 
-echo -e "${YELLOW}Generating Authentication Token and Test Data...${NC}"
-TEST_USER="ci_user_$(date +%s)"
-REGISTER_RES=$(curl -s -X POST "http://localhost:8000/auth/register" \
-    -H "Content-Type: application/json" \
-    -d "{\"username\": \"$TEST_USER\", \"password\": \"TestPass123!@#\"}")
-
-export JWT_TOKEN=$(python -c "import sys, json; print(json.load(sys.stdin).get('access_token', ''))" <<< "$REGISTER_RES")
-
-if [ -z "$JWT_TOKEN" ]; then
-    echo -e "${RED}Failed to generate JWT_TOKEN. Response: $REGISTER_RES${NC}"
-    kill $BACKEND_PID
-    exit 1
-fi
-echo -e "${GREEN}✅ Successfully generated JWT Token.${NC}"
-
-STORY_RES=$(curl -s -X POST "http://localhost:8000/story/generate" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $JWT_TOKEN" \
-    -d '{"prompt": "A brave knight testing a CI pipeline."}')
-
-export STORY_ID=$(python -c "import sys, json; print(json.load(sys.stdin).get('public_id', ''))" <<< "$STORY_RES")
-
-if [ -z "$STORY_ID" ]; then
-    echo -e "${RED}Failed to generate STORY_ID. Response: $STORY_RES${NC}"
-    kill $BACKEND_PID
-    exit 1
-fi
-echo -e "${GREEN}✅ Successfully generated Story ID: $STORY_ID${NC}"
-
 echo -e "\n${YELLOW}Running Specmatic Contract Tests against Live Backend...${NC}"
 java -jar $SPECMATIC_JAR test --testBaseURL=http://localhost:8000
 

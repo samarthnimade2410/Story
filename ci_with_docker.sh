@@ -66,41 +66,9 @@ if [ $RETRY_COUNT -eq $MAX_RETRIES ]; then
     exit 1
 fi
 
-echo "Generating Authentication Token and Test Data..."
-# Create a unique username to avoid 400 "Username already registered"
-TEST_USER="ci_user_$(date +%s)"
-
-REGISTER_RES=$(curl -s -X POST "http://localhost:8000/auth/register" \
-    -H "Content-Type: application/json" \
-    -d "{\"username\": \"$TEST_USER\", \"password\": \"TestPass123!@#\"}")
-
-# Parse the JWT token using Python (since python is available in your backend env)
-export JWT_TOKEN=$(python -c "import sys, json; print(json.load(sys.stdin).get('access_token', ''))" <<< "$REGISTER_RES")
-
-if [ -z "$JWT_TOKEN" ]; then
-    echo "Failed to generate JWT_TOKEN. Response: $REGISTER_RES"
-    kill $BACKEND_PID
-    exit 1
-fi
-echo "Successfully generated JWT Token."
-
-STORY_RES=$(curl -s -X POST "http://localhost:8000/story/generate" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $JWT_TOKEN" \
-    -d '{"prompt": "A brave knight testing a CI pipeline."}')
-
-export STORY_ID=$(python -c "import sys, json; print(json.load(sys.stdin).get('public_id', ''))" <<< "$STORY_RES")
-
-if [ -z "$STORY_ID" ]; then
-    echo "Failed to generate STORY_ID. Response: $STORY_RES"
-    kill $BACKEND_PID
-    exit 1
-fi
-echo "Successfully generated Story ID: $STORY_ID"
-
 echo "Running Specmatic Contract Tests against Live Backend..."
 # We use docker compose so it picks up the 'network_mode: host' settings properly
-JWT_TOKEN=$JWT_TOKEN STORY_ID=$STORY_ID docker compose --profile test run -e SPECMATIC_LICENSE_KEY="$SPECMATIC_LICENSE_KEY" --rm test
+docker compose --profile test run -e SPECMATIC_LICENSE_KEY="$SPECMATIC_LICENSE_KEY" --rm test
 
 echo "Stopping Backend..."
 kill $BACKEND_PID
