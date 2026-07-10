@@ -28,14 +28,9 @@ jobs:
           mkdir -p ~/.specmatic
           echo "${{ secrets.SPECMATIC_LICENSE_KEY }}" > ~/.specmatic/specmatic-license.txt
 
-      - name: Run Specmatic linter on OpenAPI specs
+      - name: Run Spectral lint on OpenAPI specs
         run: |
-          docker run --rm \
-            -v "${{ github.workspace }}:/usr/src/app" \
-            -v "$HOME/.specmatic:/root/.specmatic:ro" \
-            -w /usr/src/app \
-            specmatic/enterprise \
-            lint 'api_specs/api_spec.yaml'
+          npx --yes @stoplight/spectral-cli lint api_specs/api_spec.yaml
 
       - name: Validate OpenAPI examples
         run: |
