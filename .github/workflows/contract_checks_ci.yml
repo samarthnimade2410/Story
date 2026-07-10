@@ -40,6 +40,9 @@ jobs:
             specmatic/specmatic \
             examples validate --specs-dir=api_specs
 
+      - name: Fetch origin/main for backward compatibility diff
+        run: git fetch origin main
+
       - name: Run backward compatibility check
         env:
           SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_KEY }}
