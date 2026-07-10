@@ -53,7 +53,7 @@ jobs:
           # 1. Register a test user to obtain a fresh JWT token
           RESPONSE=$(curl -s -X POST "http://localhost:8000/auth/register" \
                -H "Content-Type: application/json" \
-               -d '{"username": "ci_user", "password": "Str0ngP@ss1!"}')
+               -d '{"username": "test_user", "password": "SecureP@ssw0rd!"}')
           
           # Extract the token using jq
           JWT_TOKEN=$(echo $RESPONSE | jq -r '.access_token')
