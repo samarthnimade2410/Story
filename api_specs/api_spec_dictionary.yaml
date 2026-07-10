@@ -8,13 +8,13 @@
 # =============================================================================
 
 # --- OAuth2 Login Form (application/x-www-form-urlencoded) ---
-Body_login_for_access_token_auth_token_post:
-  username: "test_user"
-  password: "SecureP@ssw0rd!"
-  grant_type: "password"
-  scope: ""
-  client_id: ""
-  client_secret: ""
+# Body_login_for_access_token_auth_token_post:
+#   username: "test_user"
+#   password: "SecureP@ssw0rd!"
+#   grant_type: "password"
+#   scope: ""
+#   client_id: ""
+#   client_secret: ""
 
 # --- Token Response ---
 # A long-lived test JWT signed with the backend's secret.
