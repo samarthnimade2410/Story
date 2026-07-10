@@ -9,7 +9,7 @@
             "grant_type": "password",
             "username": "test_user",
             "password": "SecureP@ssw0rd!",
-            "scope": "no_scope",
+            "scope": "",
             "client_id": "(null)",
             "client_secret": "(null)"
         }

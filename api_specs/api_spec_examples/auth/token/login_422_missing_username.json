@@ -8,9 +8,10 @@
         "form-fields": {
             "grant_type": "password",
             "username": "",
-            "password": "(string)",
-            "scope": "no_scope",
-            "client_id": "(null)"
+            "password": "my_pass",
+            "scope": "",
+            "client_id": "(null)",
+            "client_secret": "(null)"
         }
     },
     "http-response": {
