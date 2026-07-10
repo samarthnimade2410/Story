@@ -37,7 +37,7 @@ jobs:
           docker run --rm \
             -v "${{ github.workspace }}:/usr/src/app" \
             -v "$HOME/.specmatic:/root/.specmatic:ro" \
-            specmatic/enterprise \
+            specmatic/specmatic \
             examples validate --specs-dir=api_specs
 
       - name: Run backward compatibility check
