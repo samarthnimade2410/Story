@@ -1,0 +1,7 @@
+plugins: []
+
+profiles:
+  default:
+    rules:
+      extends:
+        - recommended
