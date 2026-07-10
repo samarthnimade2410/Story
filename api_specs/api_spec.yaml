@@ -65,7 +65,7 @@ paths:
       operationId: login_for_access_token_auth_token_post
       requestBody:
         content:
-          application/x-www-form-urlencoded:
+          application/json:
             schema:
               "$ref": "#/components/schemas/Body_login_for_access_token_auth_token_post"
         required: true
