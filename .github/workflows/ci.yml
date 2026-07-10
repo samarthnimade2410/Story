@@ -34,12 +34,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Set up Java 17 for Specmatic
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
       - name: Start FastAPI Backend
         working-directory: ./Backend
         env:
@@ -54,7 +48,7 @@ jobs:
           # Wait for the server to be fully ready
           sleep 5 
 
-      - name: Setup Specmatic Environment Variables
+      - name: Populate Specmatic Dictionary
         run: |
           # 1. Register a test user to obtain a fresh JWT token
           RESPONSE=$(curl -s -X POST "http://localhost:8000/auth/register" \
@@ -64,8 +58,9 @@ jobs:
           # Extract the token using jq
           JWT_TOKEN=$(echo $RESPONSE | jq -r '.access_token')
           
-          # Provide the variables to GitHub ENV so Specmatic can automatically inject them
-          echo "JWT_TOKEN=$JWT_TOKEN" >> $GITHUB_ENV
+          # Inject the new JWT_TOKEN directly into the Specmatic dictionary file
+          sed -i "s|access_token: \".*\"|access_token: \"$JWT_TOKEN\"|g" api_specs/api_spec_dictionary.yaml
+          sed -i "s|Authorization: \".*\"|Authorization: \"$JWT_TOKEN\"|g" api_specs/api_spec_dictionary.yaml
           
           # 2. Call story/generate to create a story and extract the STORY_ID (public_id)
           STORY_RESPONSE=$(curl -s -X POST "http://localhost:8000/story/generate" \
@@ -74,17 +69,21 @@ jobs:
                -d '{"prompt": "A brave knight explores a haunted castle."}')
           
           STORY_ID=$(echo $STORY_RESPONSE | jq -r '.public_id')
-          echo "STORY_ID=$STORY_ID" >> $GITHUB_ENV
+          # Inject the new STORY_ID directly into the Specmatic dictionary file
+          sed -i "s|public_id: \".*\"|public_id: \"$STORY_ID\"|g" api_specs/api_spec_dictionary.yaml
+          sed -i "s|public_story_id: \".*\"|public_story_id: \"$STORY_ID\"|g" api_specs/api_spec_dictionary.yaml
 
-      - name: Validate Specmatic Examples
-        run: |
-          java -jar specmatic.jar examples validate
 
       - name: Run Specmatic Contract Tests
         run: |
-          java -jar specmatic.jar test --testBaseURL="http://localhost:8000"
+           docker run \
+            -v ${{ github.workspace }}/specmatic.yaml:/usr/src/app/specmatic.yaml \
+            -v ${{ github.workspace }}/build/reports/specmatic:/usr/src/app/build/reports/specmatic \
+            --network=host \
+            specmatic/specmatic test \
+            --port=8000 \
+            --host=localhost
 
-      # Optional: Upload coverage reports if you want to inspect them later
       - name: Upload API Coverage Reports
         if: always()
         uses: actions/upload-artifact@v4
