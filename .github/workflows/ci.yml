@@ -77,8 +77,7 @@ jobs:
       - name: Run Specmatic Contract Tests
         run: |
            docker run \
-            -v ${{ github.workspace }}/specmatic.yaml:/usr/src/app/specmatic.yaml \
-            -v ${{ github.workspace }}/build/reports/specmatic:/usr/src/app/build/reports/specmatic \
+            -v ${{ github.workspace }}:/usr/src/app \
             --network=host \
             specmatic/specmatic test \
             --port=8000 \
