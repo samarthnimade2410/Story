@@ -9,9 +9,9 @@
             "grant_type": "password",
             "password": "(string)",
             "username": "",
-            "scope": "a",
-            "client_id": "b",
-            "client_secret": "c"
+            "scope": "aa",
+            "client_id": "bb",
+            "client_secret": "cc"
         }
     },
     "http-response": {
