@@ -7,8 +7,8 @@
         },
         "form-fields": {
             "grant_type": "password",
-            "password": "$match(exact: SecureP@ssw0rd!)",
-            "username": "$match(exact: )",
+            "password": "(string)",
+            "username": "",
             "scope": "",
             "client_id": "",
             "client_secret": ""

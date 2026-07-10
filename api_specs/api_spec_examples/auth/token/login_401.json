@@ -6,8 +6,8 @@
             "Content-Type": "application/x-www-form-urlencoded"
         },
         "form-fields": {
-            "username": "$match(exact: test_user)",
-            "password": "$match(exact: WrongPassword)",
+            "username": "test_user",
+            "password": "(string)",
             "grant_type": "password",
             "scope": "",
             "client_id": "",
