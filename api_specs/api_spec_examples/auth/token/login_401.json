@@ -9,9 +9,9 @@
             "username": "test_user",
             "password": "WrongPassword",
             "grant_type": "password",
-            "scope": "aaa",
-            "client_id": "bbbb",
-            "client_secret": "cccc"
+            "scope": "no_scope",
+            "client_id": "(null)",
+            "client_secret": "(null)"
         }
     },
     "http-response": {
