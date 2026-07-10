@@ -68,27 +68,6 @@ paths:
           application/x-www-form-urlencoded:
             schema:
               "$ref": "#/components/schemas/Body_login_for_access_token_auth_token_post"
-            examples:
-              login_success:
-                value:
-                  grant_type: password
-                  username: test_user
-                  password: SecureP@ssw0rd!
-              login_401:
-                value:
-                  grant_type: password
-                  username: test_user
-                  password: WrongPassword
-              login_422_missing_password:
-                value:
-                  grant_type: password
-                  username: test_user
-                  password: ""
-              login_422_missing_username:
-                value:
-                  grant_type: password
-                  username: ""
-                  password: SecureP@ssw0rd!
         required: true
       responses:
         '200':
@@ -97,11 +76,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/Token"
-              examples:
-                login_success:
-                  value:
-                    access_token: "eyJhbGciOiJIUzI1NiIsInXVCJ9.eyJzdWIiOiI4ZGRiOTU2My1lZTZlLTQxNjMtYjZkMS0zNjUwNzY1ZjhkN2YiLCJ1c2VybmFtZSI6InRlc3RfdXNlciIsImlzX2d1ZXN0IjpmYWxzZSwiZXhwIjo0OTM2Mzk5MDcwfQ.RjIrRBIGf1_koOVDmqls5AlVNK_LVKP_FRGAxxgf3CE"
-                    token_type: "bearer"
         '401':
           description: Incorrect username or password
           content:
@@ -112,31 +86,12 @@ paths:
                   detail:
                     type: string
                     example: Incorrect username or password
-              examples:
-                login_401:
-                  value:
-                    detail: "Incorrect username or password"
         '422':
           description: Validation Error
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/HTTPValidationError"
-              examples:
-                login_422_missing_password:
-                  value:
-                    detail:
-                      - type: missing
-                        loc: ["body", "password"]
-                        msg: "Field required"
-                        input: "null"
-                login_422_missing_username:
-                  value:
-                    detail:
-                      - type: missing
-                        loc: ["body", "username"]
-                        msg: "Field required"
-                        input: "null"
   "/auth/guest":
     post:
       tags:
