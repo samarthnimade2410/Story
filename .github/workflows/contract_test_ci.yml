@@ -9,6 +9,7 @@ on:
     branches: [ "main" ]
     paths:
       - 'Backend/**'
+  workflow_dispatch:
 
 jobs:
   test:

@@ -11,6 +11,7 @@ on:
       - main
     paths:
       - 'api_specs/**'
+  workflow_dispatch:
 
 jobs:
   build:
@@ -25,11 +26,7 @@ jobs:
       - name: Save Specmatic license
         run: |
           mkdir -p ~/.specmatic
-          if [ -f "license.txt" ]; then
-            cat license.txt > ~/.specmatic/specmatic-license.txt
-          elif [ ! -z "${{ secrets.SPECMATIC_LICENSE_KEY }}" ]; then
-            echo "${{ secrets.SPECMATIC_LICENSE_KEY }}" > ~/.specmatic/specmatic-license.txt
-          fi
+          echo "${{ secrets.SPECMATIC_LICENSE_KEY }}" > ~/.specmatic/specmatic-license.txt
 
       - name: Run Specmatic linter on OpenAPI specs
         run: |
