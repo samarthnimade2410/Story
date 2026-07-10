@@ -9,9 +9,9 @@
             "grant_type": "password",
             "username": "test_user",
             "password": "SecureP@ssw0rd!",
-            "scope": "",
-            "client_id": "",
-            "client_secret": ""
+            "scope": "a",
+            "client_id": "b",
+            "client_secret": "c"
         }
     },
     "http-response": {
