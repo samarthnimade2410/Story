@@ -1,0 +1,73 @@
+name: Lint, Validate Examples and Check Backward Compatibility
+
+on:
+  push:
+    branches:
+      - main
+    paths: 
+      - 'api_specs/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'api_specs/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Check API Contracts
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Save Specmatic license
+        run: |
+          mkdir -p ~/.specmatic
+          if [ -f "license.txt" ]; then
+            cat license.txt > ~/.specmatic/specmatic-license.txt
+          elif [ ! -z "${{ secrets.SPECMATIC_LICENSE_KEY }}" ]; then
+            echo "${{ secrets.SPECMATIC_LICENSE_KEY }}" > ~/.specmatic/specmatic-license.txt
+          fi
+
+      - name: Run Specmatic linter on OpenAPI specs
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/usr/src/app" \
+            -v "$HOME/.specmatic:/root/.specmatic:ro" \
+            -w /usr/src/app \
+            specmatic/specmatic \
+            lint 'api_specs/api_spec.yaml'
+
+      - name: Validate OpenAPI examples
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/usr/src/app" \
+            -v "$HOME/.specmatic:/root/.specmatic:ro" \
+            specmatic/specmatic \
+            examples validate --specs-dir=api_specs
+
+      - name: Run backward compatibility check
+        env:
+          SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_KEY }}
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/usr/src/app" \
+            -v "$HOME/.specmatic:/root/.specmatic:ro" \
+            -e SPECMATIC_LICENSE_CONTENT \
+            specmatic/specmatic \
+            backward-compatibility-check api_specs/api_spec.yaml --base-branch=origin/main
+
+      - name: Upload backward compatibility CTRF report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backward-compatibility-ctrf-report
+          path: build/reports/specmatic/backward_compatibility/ctrf/*.json
+
+      - name: Render backward compatibility CTRF report
+        uses: ctrf-io/github-test-reporter@v1
+        if: always()
+        with:
+          report-path: build/reports/specmatic/backward_compatibility/ctrf/*.json

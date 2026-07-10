@@ -2,9 +2,13 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "main" ]
+    paths:
+      - 'Backend/**'
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [ "main" ]
+    paths:
+      - 'Backend/**'
 
 jobs:
   test:
