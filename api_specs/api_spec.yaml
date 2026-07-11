@@ -3,7 +3,7 @@ openapi: 3.1.0
 info:
   title: Interactive Story API
   description: API for creating and playing AI-generated interactive stories
-  version: 1.0.0 
+  version: 1.0.1 
   contact:
     name: Samarth Nimade
     email: samathnimade@gmail.com
