@@ -47,7 +47,6 @@ jobs:
         env:
           SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_KEY }}
         run: |
-          # Mark the mounted workspace as a safe git directory inside the container
           docker run --rm \
             -v "${{ github.workspace }}:/usr/src/app" \
             -v "$HOME/.specmatic:/root/.specmatic:ro" \
@@ -55,7 +54,7 @@ jobs:
             --entrypoint sh \
             specmatic/enterprise \
             -c "git config --global --add safe.directory /usr/src/app && specmatic backward-compatibility-check --base-branch=origin/main"
-
+ 
       - name: Upload backward compatibility CTRF report
         uses: actions/upload-artifact@v4
         if: always()
