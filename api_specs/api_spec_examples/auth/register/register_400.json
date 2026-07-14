@@ -1,19 +1,48 @@
 {
-  "http-request": {
-    "method": "POST",
-    "path": "/auth/register",
-    "headers": {
-      "Content-Type": "application/json"
-    },
-    "body": {
-      "username": "test_user",
-      "password": "SecureP@ssw0rd!"
+  "before": [
+    {
+      "type": "http",
+      "executeFor": {
+        "scenarios": "all"
+      },
+      "http-request": {
+        "baseUrl": "http://localhost:8000",
+        "path": "/auth/register",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "existing_user",
+          "password": "SecureP@ssw0rd!"
+        }
+      },
+      "http-response": {
+        "status": 200,
+        "body": {
+          "access_token": "(ACCESS_TOKEN:string)",
+          "token_type": "bearer"
+        }
+      }
     }
-  },
-  "http-response": {
-    "status": 400,
-    "body": {
-      "detail": "Username already registered"
+  ],
+  "partial": {
+    "http-request": {
+      "method": "POST",
+      "path": "/auth/register",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "username": "existing_user",
+        "password": "SecureP@ssw0rd!"
+      }
+    },
+    "http-response": {
+      "status": 400,
+      "body": {
+        "detail": "Username already registered"
+      }
     }
   }
 }
