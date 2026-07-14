@@ -158,25 +158,7 @@ If you want to run the Specmatic API contract tests against your live backend, f
         -d '{"username": "test_user", "password": "SecureP@ssw0rd!"}'
    ```
    > **Note:** The username and password above must match the credentials used in the `before` fixture inside the example JSON files.
-
-3. **Generate a Story (Get a Story ID)**:
-   Some contract test examples require a valid `public_story_id` in the URL path. Generate one by making a request to the story endpoint:
-   ```bash
-   curl -X POST "http://localhost:8000/story/generate" \
-        -H "Content-Type: application/json" \
-        -H "Authorization: Bearer <your jwt token from step 2>" \
-        -d '{"prompt": "A brave knight explores a haunted castle."}'
-   ```
-   Extract the `public_id` from the JSON response.
-
-4. **Update the Dictionary (Story ID only)**:
-   Open `api_specs/api_spec_dictionary.yaml` and update the `PATH` parameters with your story ID:
-   ```yaml
-   PARAMETERS:
-     PATH:
-       public_id: "<your story id here>"
-       public_story_id: "<your story id here>"
-   ```
+  
    > **Note:** You no longer need to set an `Authorization` header in the dictionary — the `before` fixture handles authentication automatically.
 
 5. **Run Specmatic**:
