@@ -238,44 +238,7 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/HTTPValidationError"
-  "/story/{public_id}":
-    get:
-      tags:
-      - Story
-      summary: Get Story
-      description: Retrieve a single story by its public UUID.
-      operationId: get_story_story__public_id__get
-      parameters:
-      - name: public_id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-          title: Public Id
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/StoryPublic"
-        '404':
-          description: Story Not Found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  detail:
-                    type: string
-                    example: Story Not Found
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/HTTPValidationError"
+  
   "/story/{public_story_id}/nodes":
     get:
       tags:
@@ -369,6 +332,44 @@ paths:
                     example: Could not validate credentials
         '404':
           description: Story or previous node not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: Story Not Found
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/HTTPValidationError"
+  "/story/{public_id}":
+    get:
+      tags:
+      - Story
+      summary: Get Story
+      description: Retrieve a single story by its public UUID.
+      operationId: get_story_story__public_id__get
+      parameters:
+      - name: public_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Public Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/StoryPublic"
+        '404':
+          description: Story Not Found
           content:
             application/json:
               schema:
