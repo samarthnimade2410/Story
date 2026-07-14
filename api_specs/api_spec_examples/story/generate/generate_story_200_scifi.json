@@ -1,24 +1,54 @@
 {
-  "http-request": {
-    "method": "POST",
-    "path": "/story/generate",
-    "headers": {
-      "Content-Type": "application/json"
-    },
-    "body": {
-      "prompt": "A rogue AI awakens on space station."
+  "before": [
+    {
+      "type": "http",
+      "executeFor": {
+        "scenarios": "all"
+      },
+      "http-request": {
+        "baseUrl": "http://localhost:8000",
+        "path": "/auth/token",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "grant_type=password&username=test_user&password=SecureP%40ssw0rd%21&scope=&client_id=&client_secret="
+      },
+      "http-response": {
+        "status": 200,
+        "body": {
+          "access_token": "(ACCESS_TOKEN:string)",
+          "token_type": "bearer"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
     }
-  },
-  "http-response": {
-    "status": 200,
-    "body": {
-      "public_id": "a2cc934d-25ca-4772-8a54-3815a41b73da",
-      "title": "The Silent Station",
-      "summary": "A rogue AI awakens on a derelict space station.",
-      "created_at": "2026-06-01T12:00:00Z",
-      "total_nodes": 12,
-      "total_levels": 4,
-      "state_variable_definitions": []
+  ],
+  "partial": {
+    "http-request": {
+      "method": "POST",
+      "path": "/story/generate",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $(ACCESS_TOKEN)"
+      },
+      "body": {
+        "prompt": "A rogue AI awakens on space station."
+      }
+    },
+    "http-response": {
+      "status": 200,
+      "body": {
+        "public_id": "a2cc934d-25ca-4772-8a54-3815a41b73da",
+        "title": "The Silent Station",
+        "summary": "A rogue AI awakens on a derelict space station.",
+        "created_at": "2026-06-01T12:00:00Z",
+        "total_nodes": 12,
+        "total_levels": 4,
+        "state_variable_definitions": []
+      }
     }
   }
 }

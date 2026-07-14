@@ -1,24 +1,53 @@
 {
-  "http-request": {
-    "method": "POST",
-    "path": "/story/(uuid)/create_node",
-    "headers": {
-      "Content-Type": "application/json"
-    },
-    "body": {
-      "previous_node_id": "1A",
-      "choice_id": 2
+  "before": [
+    {
+      "type": "http",
+      "executeFor": {
+        "scenarios": "all"
+      },
+      "http-request": {
+        "baseUrl": "http://localhost:8000",
+        "path": "/auth/token",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "grant_type=password&username=test_user&password=SecureP%40ssw0rd%21&scope=&client_id=&client_secret="
+      },
+      "http-response": {
+        "status": 200,
+        "body": {
+          "access_token": "(ACCESS_TOKEN:string)",
+          "token_type": "bearer"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
     }
-  },
-  "http-response": {
-    "status": 200,
-    "body": {
-      "node_id": "2B",
-      "level": 2,
-      "content": "You descend into the sewers...",
-      "choices": [],
-      "image_url": null
+  ],
+  "partial": {
+    "http-request": {
+      "method": "POST",
+      "path": "/story/(uuid)/create_node",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $(ACCESS_TOKEN)"
+      },
+      "body": {
+        "previous_node_id": "1A",
+        "choice_id": 2
+      }
+    },
+    "http-response": {
+      "status": 200,
+      "body": {
+        "node_id": "2B",
+        "level": 2,
+        "content": "You descend into the sewers...",
+        "choices": [],
+        "image_url": null
+      }
     }
   }
 }
-

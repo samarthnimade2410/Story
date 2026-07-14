@@ -1,28 +1,58 @@
 {
-  "http-request": {
-    "method": "POST",
-    "path": "/story/generate",
-    "headers": {
-      "Content-Type": "application/json"
-    },
-    "body": {
-      "prompt": 12345
-    }
-  },
-  "http-response": {
-    "status": 422,
-    "body": {
-      "detail": [
-        {
-          "type": "string_type",
-          "loc": [
-            "body",
-            "prompt"
-          ],
-          "msg": "Input should be a valid string",
-          "input": 12345
+  "before": [
+    {
+      "type": "http",
+      "executeFor": {
+        "scenarios": "all"
+      },
+      "http-request": {
+        "baseUrl": "${APP_URL:http://localhost:8000}",
+        "path": "/auth/token",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "grant_type=password&username=test_user&password=SecureP%40ssw0rd%21&scope=&client_id=&client_secret="
+      },
+      "http-response": {
+        "status": 200,
+        "body": {
+          "access_token": "(ACCESS_TOKEN:string)",
+          "token_type": "bearer"
+        },
+        "headers": {
+          "Content-Type": "application/json"
         }
-      ]
+      }
+    }
+  ],
+  "partial": {
+    "http-request": {
+      "method": "POST",
+      "path": "/story/generate",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $(ACCESS_TOKEN)"
+      },
+      "body": {
+        "prompt": 12345
+      }
+    },
+    "http-response": {
+      "status": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "string_type",
+            "loc": [
+              "body",
+              "prompt"
+            ],
+            "msg": "Input should be a valid string",
+            "input": 12345
+          }
+        ]
+      }
     }
   }
 }

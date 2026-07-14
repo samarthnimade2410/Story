@@ -8,24 +8,25 @@
 # =============================================================================
 
 # --- OAuth2 Login Form (application/x-www-form-urlencoded) ---
-# Body_login_for_access_token_auth_token_post:
-#   username: "test_user"
-#   password: "SecureP@ssw0rd!"
-#   grant_type: "password"
-#   scope: ""
-#   client_id: ""
-#   client_secret: ""
+Body_login_for_access_token_auth_token_post:
+  username: "test_user"
+  password: "SecureP@ssw0rd!"
+  grant_type: "password"
+  scope: ""
+  client_id: ""
+  client_secret: ""
+
 
 # --- Token Response ---
-# A long-lived test JWT signed with the backend's secret.
-# Used by Specmatic for every authenticated example request.
+# Schema hint for Token response shape.
 Token:
-  access_token: "Generated JWT Token"
+  access_token: "(string)"
   token_type: "bearer"
 
+# --- Parameters ---
+# a 'before' fixture to dynamically obtain a token via POST /auth/token.
 PARAMETERS:
-  HEADER:
-    Authorization: "Generated JWT Token"
   PATH:
-    public_id: "Generated Story ID"
-    public_story_id: "Generated Story ID"
+    public_id: "a2cc934d-25ca-4772-8a54-3815a41b73da"
+    public_story_id: "a2cc934d-25ca-4772-8a54-3815a41b73da"
+

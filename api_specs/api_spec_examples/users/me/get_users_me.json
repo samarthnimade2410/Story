@@ -1,16 +1,47 @@
 {
-  "http-request": {
-    "method": "GET",
-    "path": "/users/me",
-    "headers": {}
-  },
-  "http-response": {
-    "status": 200,
-    "body": {
-      "public_id": "0acd991f-89c7-4989-b92e-6e6bab069af8",
-      "username": "test_user",
-      "is_guest": false,
-      "created_at": "2026-01-01T00:00:00Z"
+  "before": [
+    {
+      "type": "http",
+      "executeFor": {
+        "scenarios": "all"
+      },
+      "http-request": {
+        "baseUrl": "${APP_URL:http://localhost:8000}",
+        "path": "/auth/token",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "grant_type=password&username=test_user&password=SecureP%40ssw0rd%21&scope=&client_id=&client_secret="
+      },
+      "http-response": {
+        "status": 200,
+        "body": {
+          "access_token": "(ACCESS_TOKEN:string)",
+          "token_type": "bearer"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    }
+  ],
+  "partial": {
+    "http-request": {
+      "method": "GET",
+      "path": "/users/me",
+      "headers": {
+        "Authorization": "Bearer $(ACCESS_TOKEN)"
+      }
+    },
+    "http-response": {
+      "status": 200,
+      "body": {
+        "public_id": "0acd991f-89c7-4989-b92e-6e6bab069af8",
+        "username": "test_user",
+        "is_guest": false,
+        "created_at": "2026-01-01T00:00:00Z"
+      }
     }
   }
 }

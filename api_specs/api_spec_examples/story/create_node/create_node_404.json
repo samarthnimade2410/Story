@@ -1,19 +1,49 @@
 {
-  "http-request": {
-    "method": "POST",
-    "path": "/story/00000000-0000-0000-0000-000000000000/create_node",
-    "headers": {
-      "Content-Type": "application/json"
-    },
-    "body": {
-      "previous_node_id": "1A",
-      "choice_id": 1
+  "before": [
+    {
+      "type": "http",
+      "executeFor": {
+        "scenarios": "all"
+      },
+      "http-request": {
+        "baseUrl": "http://localhost:8000",
+        "path": "/auth/token",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "grant_type=password&username=test_user&password=SecureP%40ssw0rd%21&scope=&client_id=&client_secret="
+      },
+      "http-response": {
+        "status": 200,
+        "body": {
+          "access_token": "(ACCESS_TOKEN:string)",
+          "token_type": "bearer"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
     }
-  },
-  "http-response": {
-    "status": 404,
-    "body": {
-      "detail": "Story Not Found"
+  ],
+  "partial": {
+    "http-request": {
+      "method": "POST",
+      "path": "/story/00000000-0000-0000-0000-000000000000/create_node",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $(ACCESS_TOKEN)"
+      },
+      "body": {
+        "previous_node_id": "1A",
+        "choice_id": 1
+      }
+    },
+    "http-response": {
+      "status": 404,
+      "body": {
+        "detail": "Story Not Found"
+      }
     }
   }
 }

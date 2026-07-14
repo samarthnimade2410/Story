@@ -1,9 +1,38 @@
 {
-  "http-request": {
+  "before": [
+    {
+      "type": "http",
+      "executeFor": {
+        "scenarios": "all"
+      },
+      "http-request": {
+        "baseUrl": "http://localhost:8000",
+        "path": "/auth/token",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "grant_type=password&username=test_user&password=SecureP%40ssw0rd%21&scope=&client_id=&client_secret="
+      },
+      "http-response": {
+        "status": 200,
+        "body": {
+          "access_token": "(ACCESS_TOKEN:string)",
+          "token_type": "bearer"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    }
+  ],
+  "partial": {
+    "http-request": {
     "method": "POST",
     "path": "/story/(uuid)/create_node",
     "headers": {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "Authorization": "Bearer $(ACCESS_TOKEN)"
     },
     "body": {
       "previous_node_id": "1A",
@@ -18,6 +47,7 @@
       "content": "You carefully step into the dark passage...",
       "choices": [],
       "image_url": null
+    }
     }
   }
 }

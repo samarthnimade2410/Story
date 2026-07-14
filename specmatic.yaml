@@ -31,7 +31,7 @@ components:
   sources:
     localFilesystem:
       filesystem:
-        directory: "./api_specs"
+        directory: "."
 
   services:
     interactiveStoryAPI:
@@ -42,12 +42,13 @@ components:
             specs:
               - spec:
                   id: interactiveStorySpec
-                  path: api_spec.yaml
+                  path: api_specs/api_spec.yaml
 
   runOptions:
     contractTest:
       openapi:
         type: test
+        baseUrl: "{APP_URL:http://localhost:8000}"
         actuatorUrl: http://localhost:8000/openapi.json
 
     mockServer:

@@ -150,36 +150,34 @@ If you want to run the Specmatic API contract tests against your live backend, f
    uvicorn app.main:app --reload --port 8000
    ```
 
-2. **Generate an Access Token**:
-   The contract tests require a valid JWT token. You must first generate this token by making a `curl` request to the register endpoint:
+2. **Register a Test User**:
+   The contract tests use a `before` fixture that automatically calls `POST /auth/token` before each protected request to obtain a fresh JWT. For this to work, the test user must exist in your database:
    ```bash
    curl -X POST "http://localhost:8000/auth/register" \
         -H "Content-Type: application/json" \
-        -d '{"username": "testuser", "password": "testpassword"}'
+        -d '{"username": "test_user", "password": "SecureP@ssw0rd!"}'
    ```
-   Extract the `access_token` from the JSON response.
+   > **Note:** The username and password above must match the credentials used in the `before` fixture inside the example JSON files.
 
 3. **Generate a Story (Get a Story ID)**:
-   To obtain a valid story ID, make a `curl` request to the story generation endpoint. Replace `<your jwt token here>` with the token obtained in step 2:
+   Some contract test examples require a valid `public_story_id` in the URL path. Generate one by making a request to the story endpoint:
    ```bash
    curl -X POST "http://localhost:8000/story/generate" \
         -H "Content-Type: application/json" \
-        -H "Authorization: Bearer <your jwt token here>" \
-        -d '"A brave knight explores a haunted castle."'
+        -H "Authorization: Bearer <your jwt token from step 2>" \
+        -d '{"prompt": "A brave knight explores a haunted castle."}'
    ```
-   Extract the `public_id` from the JSON response. This is your `STORY_ID`.
+   Extract the `public_id` from the JSON response.
 
-4. **Update the Dictionary**:
-   The contract tests require a valid JWT token and an existing story ID to run the example tests successfully.
-   
-   Open the file `api_specs/api_spec_dictionary.yaml` and update the `Authorization` header and the `public_id` path parameter with your newly generated token and story ID.
+4. **Update the Dictionary (Story ID only)**:
+   Open `api_specs/api_spec_dictionary.yaml` and update the `PATH` parameters with your story ID:
    ```yaml
    PARAMETERS:
-     HEADER:
-       Authorization: "Bearer <your jwt token here>"
      PATH:
        public_id: "<your story id here>"
+       public_story_id: "<your story id here>"
    ```
+   > **Note:** You no longer need to set an `Authorization` header in the dictionary — the `before` fixture handles authentication automatically.
 
 5. **Run Specmatic**:
    Execute the tests from the root directory using the Specmatic Docker image.
@@ -197,11 +195,7 @@ If you want to run the Specmatic API contract tests against your live backend, f
 ## Automated CI Pipeline
 
 Instead of running all the contract testing steps manually, you can use pre-built CI runner scripts. These scripts automate Spectral linting, backward compatibility checks, example validation, token generation, and end-to-end contract validation against a live backend and mock server!
-
-You have two options depending on your environment:
-
-### Option 1: Without Docker (Native)
-Ideal for local Windows development or when Docker Desktop is not available. It will automatically download the `specmatic.jar` file and use your local Java installation.
+It will automatically download the `specmatic.jar` file and use your local Java installation.
 
 > YOU MUST HAVE JAVA 17+ installed, preferably JAVA 21.
 
@@ -210,9 +204,3 @@ Ideal for local Windows development or when Docker Desktop is not available. It 
 bash ci_without_docker.sh
 ```
 
-### Option 2: With Docker
-Ideal for pure containerized environments. It uses the official Specmatic Docker image to run tests without requiring a local Java installation.
-
-```bash
-bash ci_with_docker.sh
-```

@@ -1,19 +1,46 @@
 {
-  "http-request": {
-    "method": "POST",
-    "path": "/story/(uuid)/create_node",
-    "headers": {
-      "Content-Type": "application/json"
-    },
-    "body": {
-      "previous_node_id": "1A",
-      "choice_id": 999
+  "before": [
+    {
+      "type": "http",
+      "executeFor": {
+        "scenarios": "all"
+      },
+      "http-request": {
+        "baseUrl": "http://localhost:8000",
+        "path": "/auth/token",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "grant_type=password&username=test_user&password=SecureP%40ssw0rd%21&scope=&client_id=&client_secret="
+      },
+      "http-response": {
+        "status": 200,
+        "body": {
+          "access_token": "(access_token:string)",
+          "token_type": "bearer"
+        }
+      }
     }
-  },
-  "http-response": {
-    "status": 400,
-    "body": {
-      "detail": "Invalid choice_id"
+  ],
+  "partial": {
+    "http-request": {
+      "method": "POST",
+      "path": "/story/(uuid)/create_node",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $(access_token)"
+      },
+      "body": {
+        "previous_node_id": "1A",
+        "choice_id": 999
+      }
+    },
+    "http-response": {
+      "status": 400,
+      "body": {
+        "detail": "Invalid choice_id"
+      }
     }
   }
 }

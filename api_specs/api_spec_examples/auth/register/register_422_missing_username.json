@@ -6,7 +6,7 @@
       "Content-Type": "application/json"
     },
     "body": {
-      "password": "SecurePassword1!"
+      "password": "(string)"
     }
   },
   "http-response": {
@@ -21,7 +21,7 @@
           ],
           "msg": "Field required",
           "input": {
-            "password": "SecurePassword1!"
+            "password": "(string)"
           }
         }
       ]
