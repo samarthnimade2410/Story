@@ -73,3 +73,34 @@ def health_check() -> dict:
         "service": "Interactive Story API",
         "version": "1.0.0",
     }
+
+
+@app.get("/actuator/mappings", tags=["Actuator"])
+def actuator_mappings() -> dict:
+    """Return all routes in actuator format for Specmatic API coverage."""
+    routes = []
+    for route in app.routes:
+        if hasattr(route, "methods") and hasattr(route, "path"):
+            methods = list(route.methods - {"OPTIONS", "HEAD"})
+            if not methods:
+                methods = list(route.methods)
+            routes.append({
+                "details": {
+                    "requestMappingConditions": {
+                        "methods": methods,
+                        "patterns": [route.path]
+                    }
+                }
+            })
+            
+    return {
+        "contexts": {
+            "application": {
+                "mappings": {
+                    "dispatcherServlets": {
+                        "dispatcherServlet": routes
+                    }
+                }
+            }
+        }
+    }

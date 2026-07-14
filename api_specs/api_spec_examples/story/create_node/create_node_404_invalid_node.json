@@ -17,7 +17,7 @@
       "http-response": {
         "status": 200,
         "body": {
-          "access_token": "(OAuth2PasswordBearer)",
+          "access_token": "(ACCESS_TOKEN:string)",
           "token_type": "bearer"
         },
         "headers": {

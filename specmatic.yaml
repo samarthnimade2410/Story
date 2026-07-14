@@ -48,8 +48,8 @@ components:
     contractTest:
       openapi:
         type: test
-        baseUrl: "{APP_URL:http://localhost:8000}"
-        actuatorUrl: http://localhost:8000/openapi.json
+        baseUrl: "http://localhost:8000"
+        actuatorUrl: http://localhost:8000/actuator/mappings
 
     mockServer:
       openapi:
@@ -65,4 +65,3 @@ specmatic:
     test:
       schemaResiliencyTests: all
       timeoutInMilliseconds: 180000
-
