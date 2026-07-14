@@ -61,7 +61,7 @@ components:
             "POST /story/(public_story_id:uuid)/create_node -> 400":
               use: "PATH.public_story_id"
             "GET /story/(public_id:uuid) -> 200": 
-              use: "PATH.public_id"
+              use: "PATH.public_story_id"
             "GET /story/(public_story_id:uuid)/nodes -> 200":
               use: "PATH.public_story_id"
             
