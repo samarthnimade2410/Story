@@ -275,16 +275,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/HTTPValidationError"
-        '500':
-          description: Agent failed to generate story
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  detail:
-                    type: string
-                    example: Agent failed to generate story
   "/story/{public_story_id}/nodes":
     get:
       tags:
@@ -392,16 +382,7 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/HTTPValidationError"
-        '500':
-          description: Agent failed to generate story
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  detail:
-                    type: string
-                    example: Agent failed to generate story
+
   "/":
     get:
       tags:
