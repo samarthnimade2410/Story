@@ -50,6 +50,21 @@ components:
         type: test
         baseUrl: "http://localhost:8000"
         actuatorUrl: http://localhost:8000/actuator/mappings
+        workflow:
+          ids:
+            "POST /story/generate -> 200":
+              extract: "BODY.public_id"
+            "POST /story/(public_story_id:uuid)/create_node -> 200":
+              use: "PATH.public_story_id"
+            "POST /story/(public_story_id:uuid)/create_node -> 422":
+              use: "PATH.public_story_id"
+            "POST /story/(public_story_id:uuid)/create_node -> 400":
+              use: "PATH.public_story_id"
+            "GET: /story/(public_story_id:uuid)/nodes -> 200":
+              use: "PATH.public_story_id"
+            "GET:  /story/(public_id:uuid) -> 200": 
+              use: "PATH.public_story_id"
+            
 
     mockServer:
       openapi:

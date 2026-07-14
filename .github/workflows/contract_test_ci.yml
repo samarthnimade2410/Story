@@ -53,38 +53,12 @@ jobs:
           # Wait for the server to be fully ready
           sleep 5 
 
-      - name: Populate Specmatic Dictionary
-        run: |
-          # 1. Register a test user to obtain a fresh JWT token
-          RESPONSE=$(curl -s -X POST "http://localhost:8000/auth/register" \
-               -H "Content-Type: application/json" \
-               -d '{"username": "test_user", "password": "SecureP@ssw0rd!"}')
-          
-          # Extract the token using jq
-          JWT_TOKEN=$(echo $RESPONSE | jq -r '.access_token')
-          
-          # Inject the new JWT_TOKEN directly into the Specmatic dictionary file
-          sed -i "s|access_token: \".*\"|access_token: \"$JWT_TOKEN\"|g" api_specs/api_spec_dictionary.yaml
-          sed -i "s|Authorization: \".*\"|Authorization: \"$JWT_TOKEN\"|g" api_specs/api_spec_dictionary.yaml
-          
-          # 2. Call story/generate to create a story and extract the STORY_ID (public_id)
-          STORY_RESPONSE=$(curl -s -X POST "http://localhost:8000/story/generate" \
-               -H "Content-Type: application/json" \
-               -H "Authorization: Bearer $JWT_TOKEN" \
-               -d '{"prompt": "A brave knight explores a haunted castle."}')
-          
-          STORY_ID=$(echo $STORY_RESPONSE | jq -r '.public_id')
-          # Inject the new STORY_ID directly into the Specmatic dictionary file
-          sed -i "s|public_id: \".*\"|public_id: \"$STORY_ID\"|g" api_specs/api_spec_dictionary.yaml
-          sed -i "s|public_story_id: \".*\"|public_story_id: \"$STORY_ID\"|g" api_specs/api_spec_dictionary.yaml
-
-
       - name: Run Specmatic Contract Tests
         run: |
            docker run \
             -v ${{ github.workspace }}:/usr/src/app \
             --network=host \
-            specmatic/specmatic test \
+            specmatic/enterprise  test \
             --port=8000 \
             --host=localhost
 

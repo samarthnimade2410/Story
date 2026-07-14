@@ -25,8 +25,9 @@ Token:
 
 # --- Parameters ---
 # a 'before' fixture to dynamically obtain a token via POST /auth/token.
-PARAMETERS:
-  PATH:
-    public_id: "a2cc934d-25ca-4772-8a54-3815a41b73da"
-    public_story_id: "a2cc934d-25ca-4772-8a54-3815a41b73da"
-
+# PARAMETERS:
+#   PATH:
+#     public_id: "a2cc934d-25ca-4772-8a54-3815a41b73da"
+#     public_story_id: "a2cc934d-25ca-4772-8a54-3815a41b73da"
+    # public_id: "${STORY_ID}"
+    # public_story_id: "${STORY_ID)}"
