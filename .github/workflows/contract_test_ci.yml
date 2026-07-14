@@ -53,6 +53,14 @@ jobs:
           # Wait for the server to be fully ready
           sleep 5 
 
+      - name: Seed Database with Test User
+        run: |
+          echo "Registering test_user..."
+          curl -s -X POST "http://localhost:8000/auth/register" \
+               -H "Content-Type: application/json" \
+               -d '{"username": "test_user", "password": "SecureP@ssw0rd!"}'
+          echo -e "\nUser registration complete."
+
       - name: Run Specmatic Contract Tests
         run: |
            docker run \
